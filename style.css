@@ -1,0 +1,111 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: linear-gradient(120deg, #6a11cb, #2575fc, #ff6a88);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: rgba(0,0,0,0.2);
+}
+
+#video-container {
+    flex: 1;
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+video {
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    max-width: 48%;
+    height: auto;
+}
+
+#my-video {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 30%;
+    border: 2px solid #fff;
+}
+
+#chat-overlay {
+    position: absolute;
+    bottom: 80px;
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 10px;
+    pointer-events: none;
+}
+
+.chat-bubble {
+    max-width: 60%;
+    margin: 5px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    animation: slideUp 0.3s ease forwards;
+}
+
+.chat-stranger {
+    background: rgba(200,200,200,0.3);
+    align-self: flex-start;
+}
+
+.chat-me {
+    background: rgba(0,255,150,0.3);
+    align-self: flex-end;
+}
+
+#chat-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 10px;
+    background: rgba(0,0,0,0.2);
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#send-btn { background: #0f0; }
+#next-btn { background: orange; animation: pulse 1s infinite; }
+#mute-btn, #camera-btn { background: yellow; }
+#fullscreen-btn { background: white; color: black; }
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px #fff;
+}
+
+#connecting { text-align: center; font-size: 1.2em; margin-top: 10px; }
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@media (max-width: 768px) {
+    #video-container { flex-direction: column; }
+    video { max-width: 100%; }
+    #my-video { width: 30%; bottom: 10px; right: 10px; }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlinkTalk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>BlinkTalk</h1>
+        <span id="active-users">Active: 0</span>
+    </header>
+
+    <main>
+        <div id="video-container">
+            <video id="stranger-video" autoplay playsinline></video>
+            <video id="my-video" autoplay muted playsinline></video>
+            <div id="chat-overlay"></div>
+        </div>
+
+        <div id="chat-controls">
+            <input type="text" id="chat-input" placeholder="Type a message...">
+            <button id="send-btn">Send</button>
+            <button id="next-btn">Next</button>
+            <button id="mute-btn">Mute Mic</button>
+            <button id="camera-btn">Camera Off</button>
+            <button id="fullscreen-btn">Full-Screen</button>
+        </div>
+
+        <div id="connecting">Connecting<span id="dots">...</span></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
